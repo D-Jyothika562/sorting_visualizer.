@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sorting Visualizer | Club Excel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Sorting Visualizer</h1>
+</header>
+
+<div class="controls">
+
+    <button onclick="generateArray()">Generate Array</button>
+
+    <select id="algorithm">
+        <option value="bubble">Bubble Sort</option>
+        <option value="selection">Selection Sort</option>
+        <option value="insertion">Insertion Sort</option>
+        <option value="quick">Quick Sort</option>
+        <option value="merge">Merge Sort</option>
+    </select>
+
+    <button onclick="startSort()">Start Sorting</button>
+
+    <div class="play-controls">
+        <button onclick="playSort()">▶ Play</button>
+        <button onclick="pauseSort()">⏸ Pause</button>
+    </div>
+
+    <div class="speed-control">
+        <label>Speed</label>
+        <input type="range" min="100" max="1500" step="100" value="800"
+               oninput="changeSpeed(this.value)">
+        <span id="speedValue">800 ms</span>
+    </div>
+
+    <div class="size-control">
+        <label>Size</label>
+        <input type="range" min="5" max="25" value="8"
+               oninput="changeSize(this.value)">
+        <span id="sizeValue">8</span>
+    </div>
+
+</div>
+
+<div class="stats">
+    <span>Comparisons: <b id="cmp">0</b></span>
+    <span>Swaps: <b id="swp">0</b></span>
+</div>
+
+<div class="container">
+    <div class="visualizer" id="visualizer"></div>
+  <div class="definition-panel">
+    <h3 id="algoTitle">Algorithm Info</h3>
+
+    <p id="definitionText">
+        Select an algorithm to see its definition here.
+    </p>
+
+    <div class="complexity">
+        <p><b>Best Case:</b> <span id="bestCase">–</span></p>
+        <p><b>Average Case:</b> <span id="avgCase">–</span></p>
+        <p><b>Worst Case:</b> <span id="worstCase">–</span></p>
+        <p><b>Space Complexity:</b> <span id="spaceCase">–</span></p>
+
+    </div>
+</div>
+
+</div>
+
+<div class="explain" id="explain">
+    Click <b>Generate Array</b> to begin visualization.
+</div>
+
+<footer>
+  Sort * Vizualize * Understand
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
